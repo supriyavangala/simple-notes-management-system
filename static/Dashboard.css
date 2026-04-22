@@ -1,0 +1,110 @@
+/* Reset + base */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9; /* keep consistent with viewnotes background */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007bff; /* match viewnotes primary blue */
+  padding: 10px 20px;
+  color: white;
+}
+
+/* Left side */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.btn i {
+  margin-left: 5px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Right side (search + user + logout) */
+.navbar form {
+  display: flex;
+  align-items: center;
+  margin-left: 15px;
+}
+
+.navbar form input {
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+}
+
+.navbar form i {
+  margin-left: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.user {
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+.btn1 {
+  background-color: #dc3545; /* match viewnotes red accent for logout */
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-left: 15px;
+}
+
+.btn1:hover {
+  background-color: #b02a37;
+}

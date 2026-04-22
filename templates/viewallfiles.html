@@ -1,0 +1,41 @@
+{% extends 'dashboard.html' %} {% block title %}
+<title>View All Files</title>
+{% endblock %} {% block addcss %}
+<link rel="stylesheet" href="/static/viewallfiles.css" />
+{% endblock %} {% block content %}
+<div class="container">
+  <h2>Your Files</h2>
+  <div class="notes-grid">
+    {% for file in files %}
+    <div class="note-card">
+      <h3>{{ file.filename }}</h3>
+      <p>Created at: {{ file.created_at }}</p>
+      <span class="note-id">File ID: {{ file.f_id }}</span>
+
+      <div class="note-actions">
+        <!-- View file inline -->
+        <a href="{{ url_for('viewfile', fid=file.f_id) }}" class="btn btn-view"
+          >View</a
+        >
+
+        <!-- Download file -->
+        <a
+          href="{{ url_for('downloadfile', fid=file.f_id) }}"
+          class="btn btn-update"
+          >Download</a
+        >
+
+        <!-- Delete file -->
+        <a
+          href="{{ url_for('deletefile', fid=file.f_id) }}"
+          class="btn btn-delete"
+          >Delete</a
+        >
+      </div>
+    </div>
+    {% else %}
+    <p class="no-notes">No files available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

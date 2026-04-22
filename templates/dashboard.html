@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block title %}
+    <title>Dashboard</title>
+    {% endblock%}
+    <link rel="stylesheet" href="/static/Dashboard.css" />
+    {% block addcss %}{% endblock %}
+  </head>
+  {% with messages = get_flashed_messages() %} {% if messages %} {% for message
+  in messages %}
+  <b>{{ message }}</b>
+  {% endfor %} {% endif %} {% endwith %}
+  <body>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="{{ url_for('dashboard') }}" class="logo">MyApp</a>
+        <div class="dropdown">
+          <button class="btn">
+            Notes <i class="fa-solid fa-caret-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="{{url_for('addnotes')}}">Add Notes</a>
+            <a href="{{url_for('viewallnotes')}}">View All Notes</a>
+            <a href="{{url_for('getexceldata')}}">Export to Excel</a>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button class="btn">
+            Files <i class="fa-solid fa-caret-down"></i>
+          </button>
+          <div class="dropdown-content">
+            <a href="{{url_for('fileupload')}}">Upload Files</a>
+            <a href="{{url_for('viewallfiles')}}">View All Files</a>
+          </div>
+        </div>
+      </div>
+      {{session.get('user')}}
+      <a href="{{url_for('logout')}}"><button class="btn1">Logout</button></a>
+      <form method="post" action="{{url_for('search')}}">
+        <input type="text" name="search_value" placeholder="Search" />
+        <i class="fa fa-search"></i>
+      </form>
+    </nav>
+    {% block content %}{% endblock %}
+  </body>
+</html>

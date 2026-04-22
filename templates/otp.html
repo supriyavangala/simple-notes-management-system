@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  {% with messages = get_flashed_messages() %} {% if messages %} {% for message
+  in messages %}
+  <b>{{ message }}</b>
+  {% endfor %} {% endif %} {% endwith %}
+  <body>
+    <form method="post">
+      <center>
+        <input type="text" name="otp" placeholder="Enter otp" /><br></br>
+        <button>Submit</button>
+      </center>
+    </form>
+  </body>
+</html>

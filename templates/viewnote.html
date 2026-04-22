@@ -1,0 +1,18 @@
+{% extends 'dashboard.html' %} {% block title %}
+<title>View Note</title>
+{% endblock %} {% block addcss %}
+<link rel="stylesheet" href="/static/viewnotes.css" />
+{% endblock %} {% block content %}
+<div class="container">
+  {% if note %}
+  <div class="note-card">
+    <h2>{{ note.notes_title }}</h2>
+    <p>{{ note.notes_content }}</p>
+    <p>Created at: {{ note.created_at }}</p>
+    <span class="note-id">Note ID: {{ note.n_id }}</span>
+  </div>
+  {% else %}
+  <p class="no-notes">Note not found.</p>
+  {% endif %}
+</div>
+{% endblock %}

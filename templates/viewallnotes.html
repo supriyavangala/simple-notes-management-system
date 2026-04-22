@@ -1,0 +1,38 @@
+{% extends 'dashboard.html' %} {% block title %}
+<title>View All Notes</title>
+{% endblock %} {% block addcss %}
+<link rel="stylesheet" href="/static/viewnotes.css" />
+{% endblock %} {% block content %}
+<div class="container">
+  <h2>Your Notes</h2>
+  <div class="notes-grid">
+    {% for note in notes %}
+    <div class="note-card">
+      <h3>{{ note.notes_title }}</h3>
+      <p>Created at: {{ note.created_at }}</p>
+      <span class="note-id">Note ID: {{ note.n_id }}</span>
+
+      <div class="note-actions">
+        <a
+          href="{{ url_for('viewnote', note_id=note.n_id) }}"
+          class="btn btn-view"
+          >View</a
+        >
+        <a
+          href="{{ url_for('updatenote', note_id=note.n_id) }}"
+          class="btn btn-update"
+          >Update</a
+        >
+        <a
+          href="{{ url_for('deletenote', note_id=note.n_id) }}"
+          class="btn btn-delete"
+          >Delete</a
+        >
+      </div>
+    </div>
+    {% else %}
+    <p class="no-notes">No notes available.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

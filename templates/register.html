@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        text-align: center;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        color: #007bff; /* blue accent */
+      }
+
+      .flash {
+        margin-bottom: 15px;
+        color: #dc3545; /* red for errors */
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 12px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff; /* primary blue */
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      {% with messages = get_flashed_messages() %} {% if messages %} {% for
+      message in messages %}
+      <p class="flash">{{ message }}</p>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <h2>Register</h2>
+      <form method="post">
+        <input
+          type="text"
+          name="username"
+          placeholder="Enter name"
+          required
+        /><br />
+        <input
+          type="email"
+          name="useremail"
+          placeholder="Enter useremail"
+          required
+        /><br />
+        <input
+          type="password"
+          name="userpassword"
+          placeholder="Enter userpassword"
+          required
+        /><br />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>
